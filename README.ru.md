@@ -1,0 +1,50 @@
+# devoslop-skill
+
+Один скилл вместо нескольких. Комбинированный скилл с внутренним роутингом: качество фронтенда, челованизация текста, защита кода и краткие ответы.
+
+## Зачем
+
+Четыре-пять отдельных скиллов копятся в контексте, пересекаются и противоречат друг другу. devoslop это один вход: SKILL.md маршрутизирует задачу ровно в один reference-файл, а базовые анти-слоп и краткость правила держатся в каждом роуте.
+
+## Установка
+
+```bash
+npx skills add mel0k1/devoslop-skill
+```
+
+## Роуты
+
+| Роут | Файл | Впитывает |
+| --- | --- | --- |
+| frontend | [references/frontend.md](references/frontend.md) | анти-слоп фильтр UI и планка крафта (anti-slop, impeccable) |
+| humanize | [references/humanize.md](references/humanize.md) | чистка RU/EN текста от следов нейросети (humanizer-ru) |
+| codeguard | [references/codeguard.md](references/codeguard.md) | гигиена комментариев и быстрый секьюрити-проход (antislop-code, trailofbits/skills) |
+| concise | [references/concise.md](references/concise.md) | краткие ответы, lite-режим caveman |
+
+Базовые правила лежат в [SKILL.md](SKILL.md) и держатся в каждом роуте. Правило роутинга: одна задача, один файл, жёсткие запреты вторичной поверхности всё равно применяются.
+
+## Сканеры
+
+Три Python-скрипта без зависимостей идут со скиллом:
+
+```bash
+python3 scripts/scan_secrets.py <пути>      хардкод-секреты, значения маскируются
+python3 scripts/scan_injection.py <пути>    паттерны инъекций, по умолчанию только кодовые файлы
+python3 scripts/check_diff.py [base]        добавленные строки git diff через оба сканера
+```
+
+check_diff.py по умолчанию читает нестейдженный диф; передай ref вроде HEAD для нестейдженного сравнения.
+
+## Источники
+
+- [anti-slop](https://github.com/miqdadbadjuber/anti-slop) - слоп-фильтр для UI, копирайта, комментариев
+- [humanizer-ru (ilyautov)](https://github.com/ilyautov/humanizer-ru) - чистка русского текста
+- [humanizer-ru (smixs)](https://github.com/smixs/humanizer-ru)
+- [impeccable](https://github.com/pbakaus/impeccable) - крафт фронтенда
+- [trailofbits/skills](https://github.com/trailofbits/skills) - ревью безопасности
+- [caveman](https://github.com/JuliusBrussee/caveman) - краткость, lite-режим
+- [vercel-labs/skills](https://github.com/vercel-labs/skills) - skills CLI
+
+## Лицензия
+
+MIT
