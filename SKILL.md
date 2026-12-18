@@ -30,6 +30,7 @@ Routing rules:
 2. The secondary surface still gets the hard bans: apply the other file's ban lists to that output without loading the whole file.
 3. Every route inherits the Core. The Core is never announced, it just holds.
 4. Own Russian output goes through the humanize hard bans silently, before sending, in any route.
-5. Scan scripts live in scripts/: scan_secrets.py, scan_injection.py, check_diff.py. Run check_diff.py on the working tree before claiming a code change is clean.
+5. Scan scripts live in scripts/: scan_secrets.py, scan_injection.py, check_diff.py. Run check_diff.py on the working tree before claiming a code change is clean. eval_routing.py grades routing itself: --check validates evals/cases.jsonl and the router wiring, --predictions grades a route-choice run.
 6. Route files open exactly one sub-file on demand: humanize opens references/humanize-catalog.md for per-pattern detail, thresholds, was/now examples and the full audit word list; codeguard opens exactly one of codeguard-insecure-defaults.md, codeguard-walkthrough.md, codeguard-fp-check.md per sub-task. Never load two sub-files in one turn.
 7. examples/ holds was/now pairs per route: examples/frontend.md, examples/humanize.md, examples/codeguard.md, examples/concise.md. Open the route's pair set when unsure how strict to be. Code the skill generates ships without comments.
+8. evals/cases.jsonl is the routing eval set (26 cases, four routes plus sub-file cases); evals/README.md explains validation and grading. Routing changes run eval_routing.py --check before commit.

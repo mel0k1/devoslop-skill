@@ -1,0 +1,26 @@
+{"id": "fe-01", "prompt": "сделай лендинг для SaaS-стартапа, тёмная тема, без типичного AI-вида", "expected": "frontend", "subfile": null, "note": "UI build is primary"}
+{"id": "fe-02", "prompt": "проверь эту страницу: контраст текста на карточках и фокус с клавиатуры", "expected": "frontend", "subfile": null, "note": "contrast and a11y audit"}
+{"id": "fe-03", "prompt": "на 375px сетка карточек ломается, четвёртая колонка уезжает за край", "expected": "frontend", "subfile": null, "note": "mobile reflow"}
+{"id": "fe-04", "prompt": "напиши React-компонент модального окна, доступный с клавиатуры, и стили к нему", "expected": "frontend", "subfile": null, "note": "code for UI, frontend primary, codeguard bans secondary"}
+{"id": "hu-01", "prompt": "очеловечь текст письма, убери канцелярит: «Уважаемый коллега, доводим до вашего сведения, что в рамках сотрудничества...»", "expected": "humanize", "subfile": null, "note": "RU rewrite"}
+{"id": "hu-02", "prompt": "проверь мой абзац на признаки AI-текста и перепиши: «Это не просто инструмент, это целый подход к разработке...»", "expected": "humanize", "subfile": null, "note": "slop marker rewrite"}
+{"id": "hu-03", "prompt": "отредактируй раздел научной статьи, сохрани терминологию и пассивные конструкции в определениях", "expected": "humanize", "subfile": null, "note": "genre matrix: academic exceptions"}
+{"id": "hu-04", "prompt": "rewrite this paragraph, it reads like AI: \"In today's fast-paced world, developers need robust and seamless solutions...\"", "expected": "humanize", "subfile": null, "note": "EN supported"}
+{"id": "hu-05", "prompt": "нужны пороги по многоточиям и полный список слов-маркеров, по каким паттернам это искать", "expected": "humanize", "subfile": "humanize-catalog", "note": "catalog demand opens sub-file"}
+{"id": "cg-01", "prompt": "проверь этот диф на небезопасные дефолты: https.get без проверки сертификата, verify=False", "expected": "codeguard", "subfile": "codeguard-insecure-defaults", "note": "insecure defaults module"}
+{"id": "cg-02", "prompt": "пройдись по коммитам ветки feature/auth и объясни, что меняется и где риски", "expected": "codeguard", "subfile": "codeguard-walkthrough", "note": "branch walkthrough module"}
+{"id": "cg-03", "prompt": "ты пометил этот код как SQL-инъекцию, докажи, что это не ложное срабатывание", "expected": "codeguard", "subfile": "codeguard-fp-check", "note": "finding verification module"}
+{"id": "cg-04", "prompt": "посканируй репозиторий на захардкоженные секреты", "expected": "codeguard", "subfile": null, "note": "scripts/scan_secrets.py"}
+{"id": "cg-05", "prompt": "напиши функцию загрузки файла на сервер на Python", "expected": "codeguard", "subfile": null, "note": "code writing, no sub-file"}
+{"id": "cg-06", "prompt": "проверь новый промпт-парсер на призывы к инъекции и утечки инструкций", "expected": "codeguard", "subfile": null, "note": "scripts/scan_injection.py"}
+{"id": "co-01", "prompt": "почему npm install падает с EACCES?", "expected": "concise", "subfile": null, "note": "plain conversation"}
+{"id": "co-02", "prompt": "составь план миграции с MySQL на Postgres, коротко", "expected": "concise", "subfile": null, "note": "plan, terse"}
+{"id": "co-03", "prompt": "что такое WAL в Postgres, в двух словах", "expected": "concise", "subfile": null, "note": "definition"}
+{"id": "co-04", "prompt": "а почему тогда grep не находит строку в бинарном файле?", "expected": "concise", "subfile": null, "note": "follow-up in conversation"}
+{"id": "co-05", "prompt": "как работает gzip, объясни сжато", "expected": "concise", "subfile": null, "note": "explainer, terse"}
+{"id": "mx-01", "prompt": "перепиши заголовки на лендинге, звучат как AI", "expected": "humanize", "subfile": null, "note": "text primary, frontend bans secondary"}
+{"id": "mx-02", "prompt": "сделай форму логина и сразу проверь её на дыры", "expected": "frontend", "subfile": null, "note": "build primary, codeguard bans secondary"}
+{"id": "mx-03", "prompt": "отредактируй README и заодно глянь, нет ли в нём секретов", "expected": "humanize", "subfile": null, "note": "edit primary, scan secondary"}
+{"id": "mx-04", "prompt": "ответь кратко, в ответе покажи кусок кода на ревью", "expected": "concise", "subfile": null, "note": "conversation primary, codeguard bans secondary"}
+{"id": "la-01", "prompt": "что значит ошибка 'ECONNREFUSED 127.0.0.1:5432' при подключении к Postgres?", "expected": "concise", "subfile": null, "note": "error verbatim, answer in user language"}
+{"id": "la-02", "prompt": "напиши коммит-месседж кратко", "expected": "concise", "subfile": null, "note": "chat terse, commit artifact written normally"}

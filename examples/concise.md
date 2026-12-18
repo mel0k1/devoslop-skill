@@ -31,3 +31,43 @@ Was:
 Now:
 
 > The cache key omits the branch name, so builds share one cache.
+
+## Telegraph to terse grammar
+
+Was (broken by compression, order scrambled):
+
+> Migration drop column backup first. Data gone.
+
+Now:
+
+> Back up first: the migration drops the backup column, so the data under it goes too.
+
+## Negation dropped by compression
+
+Was (user asked "can I push to main?"):
+
+> Push to main whenever you want, deploy runs automatically.
+
+Now:
+
+> Pushing to main is wrong: the workflow deploys on every push there. Deploy branch is release.
+
+## Question to user in full sentences
+
+Was (forces a guess):
+
+> Branch? Conf or env?
+
+Now:
+
+> Which branch should I target, release or main? I found no branch protection rule in the repo, so I cannot tell from config.
+
+## RU: telegraph and dropped prepositions
+
+Was (канцелярит filler, then broken telegraph):
+
+> Здравствуйте! К сожалению, вынужден сообщить, что представляется затруднительным... Бэкап. Миграция. Пуши main.
+
+Now:
+
+> В main пушить нельзя: деплой там автоматический. Сначала сделай бэкап, потом запускай миграцию.

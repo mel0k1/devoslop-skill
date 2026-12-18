@@ -19,7 +19,7 @@ npx skills add mel0k1/devoslop-skill
 | frontend | [references/frontend.md](references/frontend.md) | анти-слоп фильтр UI, планка крафта, a11y, мобильный reflow (anti-slop ui/human/layoutmobile, impeccable) |
 | humanize | [references/humanize.md](references/humanize.md) | чистка RU/EN текста от следов нейросети (humanizer-ru): тонкий роут-файл + полный каталог в [references/humanize-catalog.md](references/humanize-catalog.md) - 67 паттернов A-P с примерами «до/после», порогами и ложными срабатываниями, жанровая матрица, артефакты копипасты, швы правки |
 | codeguard | [references/codeguard.md](references/codeguard.md) | гигиена комментариев, risk-first diff review плюс три модуля (trailofbits/skills): [insecure defaults](references/codeguard-insecure-defaults.md) (6 категорий, опровергающий трейс), [branch walkthrough](references/codeguard-walkthrough.md), [верификация находок](references/codeguard-fp-check.md) |
-| concise | [references/concise.md](references/concise.md) | краткие ответы, lite-режим caveman |
+| concise | [references/concise.md](references/concise.md) | краткие ответы, lite-режим caveman, тюнинг по фидбеку: планка грамматики против телеграфа, негатив-лок, вопросы и опции полными предложениями, артефакты пишутся нормально |
 
 Базовые правила лежат в [SKILL.md](SKILL.md) и держатся в каждом роуте. Правило роутинга: одна задача, один файл, жёсткие запреты вторичной поверхности всё равно применяются. Роут-файл открывает ровно один подфайл по требованию: каталог humanize или один модуль codeguard.
 
@@ -38,6 +38,15 @@ python3 scripts/check_diff.py [base]        добавленные строки 
 ```
 
 check_diff.py по умолчанию читает нестейдженный диф; передай ref вроде HEAD для нестейдженного сравнения.
+
+## Evals
+
+Маленький набор проверки роутинга лежит в [evals/](evals/): 26 промптов с оценкой по выбору роута и подфайла, [scripts/eval_routing.py](scripts/eval_routing.py) валидирует набор и выставляет оценку:
+
+```bash
+python3 scripts/eval_routing.py --check                        схема плюс линт роутера
+python3 scripts/eval_routing.py --predictions predictions.jsonl   точность роутов, пары путаницы
+```
 
 ## Источники
 
