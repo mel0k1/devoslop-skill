@@ -71,3 +71,37 @@ Now: a real timeout, verification on. A self-signed certificate gets pinned, not
 `scan_injection.py app/api/report.py:12 os.system with user input - replace with subprocess list form and check=True`
 
 File, line, what breaks, the fix. Style notes go in a separate list, never mixed into defect reports.
+
+## Fail-open default closed
+
+Was:
+
+```python
+def auth_required():
+    return os.getenv("REQUIRE_AUTH", "false") == "true"
+```
+
+Now:
+
+```python
+def auth_required():
+    return os.getenv("REQUIRE_AUTH", "true") == "true"
+```
+
+The candidate came from a fallback-secret sweep: a missing variable silently disables auth. The fix makes the secure path the default; a deployment that really needs auth off sets the variable explicitly. Not "add a comment", not "document the risk".
+
+## Insecure default refuted by trace
+
+Candidate: `tools/report.py:8` reads `env.get("EXPORT_DIR", "/tmp/reports")` - flagged as permissive path default.
+
+Trace: the file runs in a container that mounts `EXPORT_DIR` in every manifest; the value never reaches an access decision, it only names an output directory owned by the service user. Steps 2 and 4 of the refute-trace kill the candidate.
+
+Verdict: FALSE POSITIVE - deployment supplies the variable, and the value reaches no security decision. An untraced pattern match would have shipped this as a phantom finding.
+
+## Finding verified before reporting
+
+Claim: `eval()` in `tools/report.py:41` is remote code execution.
+
+Verification: restated first - the claim needs a trigger, impact and source. The trace shows the only caller passes a constant from `defaults.py`, no user input reaches the sink, and the module is not imported by any server route.
+
+Verdict: TRUE POSITIVE would have to cite file, line, sink, trigger and attacker prerequisites, for example `report.py:41, eval(name), name from POST /api/report body`. Here none of that holds: FALSE POSITIVE, the pattern matched but no attacker-controlled source reaches the sink. "This pattern looks dangerous" is not analysis.
