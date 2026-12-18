@@ -31,3 +31,4 @@ Routing rules:
 3. Every route inherits the Core. The Core is never announced, it just holds.
 4. Own Russian output goes through the humanize hard bans silently, before sending, in any route.
 5. Scan scripts live in scripts/: scan_secrets.py, scan_injection.py, check_diff.py. Run check_diff.py on the working tree before claiming a code change is clean.
+6. examples/ holds was/now pairs per route: examples/frontend.md, examples/humanize.md, examples/codeguard.md, examples/concise.md. Open the route's pair set when unsure how strict to be. Code the skill generates ships without comments.

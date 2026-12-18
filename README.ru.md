@@ -16,12 +16,16 @@ npx skills add mel0k1/devoslop-skill
 
 | Роут | Файл | Впитывает |
 | --- | --- | --- |
-| frontend | [references/frontend.md](references/frontend.md) | анти-слоп фильтр UI и планка крафта (anti-slop, impeccable) |
+| frontend | [references/frontend.md](references/frontend.md) | анти-слоп фильтр UI, планка крафта, a11y, мобильный reflow (anti-slop ui/human/layoutmobile, impeccable) |
 | humanize | [references/humanize.md](references/humanize.md) | чистка RU/EN текста от следов нейросети (humanizer-ru) |
 | codeguard | [references/codeguard.md](references/codeguard.md) | гигиена комментариев и быстрый секьюрити-проход (antislop-code, trailofbits/skills) |
 | concise | [references/concise.md](references/concise.md) | краткие ответы, lite-режим caveman |
 
 Базовые правила лежат в [SKILL.md](SKILL.md) и держатся в каждом роуте. Правило роутинга: одна задача, один файл, жёсткие запреты вторичной поверхности всё равно применяются.
+
+## Примеры
+
+Для каждого роута в [examples/](examples/) лежит свой набор пар было/стало: frontend, humanize, codeguard, concise. Роутер открывает набор, когда непонятно, насколько строго применять правила.
 
 ## Сканеры
 

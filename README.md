@@ -16,12 +16,16 @@ npx skills add mel0k1/devoslop-skill
 
 | Route | File | Absorbs |
 | --- | --- | --- |
-| frontend | [references/frontend.md](references/frontend.md) | UI slop filter and craft floor (anti-slop, impeccable) |
+| frontend | [references/frontend.md](references/frontend.md) | UI slop filter, craft floor, a11y, mobile reflow (anti-slop ui/human/layoutmobile, impeccable) |
 | humanize | [references/humanize.md](references/humanize.md) | RU/EN text de-slop (humanizer-ru) |
 | codeguard | [references/codeguard.md](references/codeguard.md) | comment hygiene and security quick-pass (antislop-code, trailofbits/skills) |
 | concise | [references/concise.md](references/concise.md) | terse answers, caveman lite mode |
 
 Core rules live in [SKILL.md](SKILL.md) and hold in every route. Routing rule: one task, one file, hard bans of the secondary surface still apply.
+
+## Examples
+
+One was/now pair set per route lives in [examples/](examples/): frontend, humanize, codeguard, concise. The router opens a pair set when it is unclear how strict to be.
 
 ## Scan scripts
 
@@ -41,6 +45,11 @@ check_diff.py reads the unstaged diff by default; pass a ref such as HEAD for st
 devoslop-skill/
 ├── SKILL.md
 ├── references/
+│   ├── frontend.md
+│   ├── humanize.md
+│   ├── codeguard.md
+│   └── concise.md
+├── examples/
 │   ├── frontend.md
 │   ├── humanize.md
 │   ├── codeguard.md
