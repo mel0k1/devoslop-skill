@@ -17,11 +17,11 @@ npx skills add mel0k1/devoslop-skill
 | Route | File | Absorbs |
 | --- | --- | --- |
 | frontend | [references/frontend.md](references/frontend.md) | UI slop filter, craft floor, a11y, mobile reflow (anti-slop ui/human/layoutmobile, impeccable) |
-| humanize | [references/humanize.md](references/humanize.md) | RU/EN text de-slop (humanizer-ru) |
-| codeguard | [references/codeguard.md](references/codeguard.md) | comment hygiene and security quick-pass (antislop-code, trailofbits/skills) |
+| humanize | [references/humanize.md](references/humanize.md) | RU/EN text de-slop (humanizer-ru): thin route file plus full catalog in [references/humanize-catalog.md](references/humanize-catalog.md) - 67 patterns A-P with was/now examples, thresholds and false positives, genre matrix, copy-paste artifacts, edit seams |
+| codeguard | [references/codeguard.md](references/codeguard.md) | comment hygiene, risk-first diff review plus three modules (trailofbits/skills): [insecure defaults](references/codeguard-insecure-defaults.md) (6 categories, refute-trace), [branch walkthrough](references/codeguard-walkthrough.md), [finding verification](references/codeguard-fp-check.md) |
 | concise | [references/concise.md](references/concise.md) | terse answers, caveman lite mode |
 
-Core rules live in [SKILL.md](SKILL.md) and hold in every route. Routing rule: one task, one file, hard bans of the secondary surface still apply.
+Core rules live in [SKILL.md](SKILL.md) and hold in every route. Routing rule: one task, one file, hard bans of the secondary surface still apply. Route files open exactly one sub-file on demand: the humanize catalog or one codeguard module.
 
 ## Examples
 
@@ -47,7 +47,11 @@ devoslop-skill/
 ├── references/
 │   ├── frontend.md
 │   ├── humanize.md
+│   ├── humanize-catalog.md
 │   ├── codeguard.md
+│   ├── codeguard-insecure-defaults.md
+│   ├── codeguard-walkthrough.md
+│   ├── codeguard-fp-check.md
 │   └── concise.md
 ├── examples/
 │   ├── frontend.md

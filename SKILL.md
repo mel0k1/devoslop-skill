@@ -1,6 +1,6 @@
 ---
 name: devoslop
-description: One skill instead of several. Internal router with four routes - frontend quality, text humanization, code guard, terse answers. Use when building or reviewing UI and web pages; editing or humanizing Russian or English text and removing AI slop from prose (очеловечь, вычитай, отредактируй, убери воду и канцелярит); writing, reviewing or auditing code, comments, secrets and injections; or any conversation where answers must stay short without filler. Match the task to one route, load exactly one reference file. Core anti-slop and brevity rules stay on in every route.
+description: One skill instead of several. Internal router with four routes - frontend quality, text humanization, code guard, terse answers. Use when building or reviewing UI and web pages; editing or humanizing Russian or English text and removing AI slop from prose (очеловечь, вычитай, отредактируй, убери воду и канцелярит); writing, reviewing or auditing code, comments, secrets and injections; or any conversation where answers must stay short without filler. Match the task to one route, load exactly one reference file; route files open one catalog or module on demand - the full 67-pattern humanize catalog and the codeguard modules for insecure defaults, branch walkthrough and finding verification. Core anti-slop and brevity rules stay on in every route.
 ---
 
 # devoslop
@@ -31,4 +31,5 @@ Routing rules:
 3. Every route inherits the Core. The Core is never announced, it just holds.
 4. Own Russian output goes through the humanize hard bans silently, before sending, in any route.
 5. Scan scripts live in scripts/: scan_secrets.py, scan_injection.py, check_diff.py. Run check_diff.py on the working tree before claiming a code change is clean.
-6. examples/ holds was/now pairs per route: examples/frontend.md, examples/humanize.md, examples/codeguard.md, examples/concise.md. Open the route's pair set when unsure how strict to be. Code the skill generates ships without comments.
+6. Route files open exactly one sub-file on demand: humanize opens references/humanize-catalog.md for per-pattern detail, thresholds, was/now examples and the full audit word list; codeguard opens exactly one of codeguard-insecure-defaults.md, codeguard-walkthrough.md, codeguard-fp-check.md per sub-task. Never load two sub-files in one turn.
+7. examples/ holds was/now pairs per route: examples/frontend.md, examples/humanize.md, examples/codeguard.md, examples/concise.md. Open the route's pair set when unsure how strict to be. Code the skill generates ships without comments.
